@@ -8,9 +8,11 @@ CONFIG += c++17
 
 SOURCES += \
     main.cpp \
+    mainmenu.cpp \
     mainwindow.cpp
 
 HEADERS += \
+    mainmenu.h \
     mainwindow.h
 
 # Default rules for deployment.
