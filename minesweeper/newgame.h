@@ -1,0 +1,16 @@
+#ifndef NEWGAME_H
+#define NEWGAME_H
+
+#include <QWidget>
+
+class NewGame : public QWidget
+{
+    Q_OBJECT
+public:
+    explicit NewGame(QWidget *parent = nullptr);
+
+signals:
+    void game(char difficulty);
+};
+
+#endif // NEWGAME_H

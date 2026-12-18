@@ -9,11 +9,15 @@ CONFIG += c++17
 SOURCES += \
     main.cpp \
     mainmenu.cpp \
-    mainwindow.cpp
+    mainwindow.cpp \
+    minesweeper.cpp \
+    newgame.cpp
 
 HEADERS += \
     mainmenu.h \
-    mainwindow.h
+    mainwindow.h \
+    minesweeper.h \
+    newgame.h
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
