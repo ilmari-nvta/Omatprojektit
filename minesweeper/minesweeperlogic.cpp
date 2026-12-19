@@ -21,13 +21,13 @@ MineSweeperLogic::MineSweeperLogic(QObject *parent, int size_x, int size_y, int 
                           (i*size_y + j)) != mines.end()) {
                 num = -1;
             }
-            squares_[i].push_back(num);
+            squares_[i].push_back({num, false});
         }
     }
 
     for (int i = 0; i < size_x; ++i) {
         for (int j = 0; j < size_y; ++j) {
-            if (squares_[i][j] == -1) {
+            if (squares_[i][j].first == -1) {
                 add_to_neighbour(i, j);
             }
         }
@@ -36,8 +36,9 @@ MineSweeperLogic::MineSweeperLogic(QObject *parent, int size_x, int size_y, int 
 
 void MineSweeperLogic::make_move(int x, int y)
 {
-    emit handlesignal(x, y, squares_[x][y]);
-    if (squares_[x][y] == 0) {
+    emit handlesignal(x, y, squares_[x][y].first);
+    squares_[x][y].second = true;
+    if (squares_[x][y].first == 0) {
         clear_all_empty(x, y);
     }
 }
@@ -47,8 +48,8 @@ void MineSweeperLogic::add_to_neighbour(int x, int y)
     for (int i = x - 1; i <= x + 1; ++i) {
         for (int j = y - 1; j <= y + 1; ++j) {
             if ((i >= 0 && i < size_x_) && (j >= 0 && j < size_y_)) {
-                if (!(i == x && j == y) && squares_[i][j] != -1)
-                    squares_[i][j] += 1;
+                if (!(i == x && j == y) && squares_[i][j].first != -1)
+                    squares_[i][j].first += 1;
             }
         }
     }
@@ -56,5 +57,13 @@ void MineSweeperLogic::add_to_neighbour(int x, int y)
 
 void MineSweeperLogic::clear_all_empty(int x, int y)
 {
-
+    for (int i = x - 1; i <= x + 1; ++i) {
+        for (int j = y - 1; j <= y + 1; ++j) {
+            if ((i >= 0 && i < size_x_) && (j >= 0 && j < size_y_)) {
+                if (squares_[i][j].second == false) {
+                    make_move(i, j);
+                }
+            }
+        }
+    }
 }

@@ -7,6 +7,7 @@ MineSweeper::MineSweeper(QWidget *parent, char difficulty)
     size_ = BOARD_SIZES.at(difficulty);
 
     QGridLayout* lout = new QGridLayout(this);
+    lout->setContentsMargins(0, 0, 0, 0);
     setFixedSize(QSize(size_.first*BTN_SIZE, size_.second*BTN_SIZE));
     lost_screen_ = new QLabel("You Lost", this);
     lost_screen_->setStyleSheet("color: red;"

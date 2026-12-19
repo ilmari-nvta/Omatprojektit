@@ -3,7 +3,6 @@
 
 #include <QObject>
 #include <vector>
-#include <memory>
 
 class MineSweeperLogic : public QObject
 {
@@ -22,7 +21,8 @@ private:
     // Ei pommeja naapurissa = 0
     // Normi 1-8
     // Pommi = -1
-    std::vector<std::vector<int>> squares_;
+    // bool käyty: true, ei käyty: false
+    std::vector<std::vector<std::pair<int, bool>>> squares_;
 
     void add_to_neighbour(int x, int y);
     void clear_all_empty(int x, int y);
