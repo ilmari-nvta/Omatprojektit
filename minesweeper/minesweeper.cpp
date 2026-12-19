@@ -41,6 +41,7 @@ void MineSweeper::opensquare()
             }
         }
     }
+
 }
 
 void MineSweeper::handlesquare(int x, int y, int num, bool bomb)
