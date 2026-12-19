@@ -10,8 +10,13 @@
 
 const std::unordered_map<char, std::pair<int, int>> BOARD_SIZES = {
     {'e', {9, 9}},
-    {'n', {10, 16}},
-    {'h', {15, 25}}
+    {'n', {16, 16}},
+    {'h', {30, 16}}
+};
+const std::unordered_map<char, int> BOARD_BOMBS = {
+    {'e', 10},
+    {'n', 40},
+    {'h', 99}
 };
 const int BTN_SIZE = 30;
 const std::unordered_map<int, QString> NUM_COLORS = {
@@ -26,6 +31,7 @@ const std::unordered_map<int, QString> NUM_COLORS = {
     {8, "color: grey;"}
 };
 
+
 class MineSweeper : public QWidget
 {
     Q_OBJECT
@@ -35,7 +41,7 @@ public:
 
 public slots:
     void opensquare();
-    void handlesquare(int x, int y, int num, bool bomb);
+    void handlesquare(int x, int y, int num);
 
 private:
     QLabel* lost_screen_;
