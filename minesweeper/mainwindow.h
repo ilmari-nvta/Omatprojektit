@@ -23,6 +23,5 @@ private:
     QStackedLayout* layout_;
     MineSweeper* ongoing_;
     MainMenu* menu_;
-
 };
 #endif // MAINWINDOW_H

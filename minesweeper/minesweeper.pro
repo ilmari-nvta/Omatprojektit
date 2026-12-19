@@ -11,12 +11,14 @@ SOURCES += \
     mainmenu.cpp \
     mainwindow.cpp \
     minesweeper.cpp \
+    minesweeperlogic.cpp \
     newgame.cpp
 
 HEADERS += \
     mainmenu.h \
     mainwindow.h \
     minesweeper.h \
+    minesweeperlogic.h \
     newgame.h
 
 # Default rules for deployment.
