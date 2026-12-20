@@ -11,7 +11,8 @@ public:
     virtual ~NewGame() = default;
 
 signals:
-    void game(char difficulty);
+    void game(int difficulty);
+    void start();
 };
 
 #endif // NEWGAME_H

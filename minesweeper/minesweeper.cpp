@@ -1,23 +1,22 @@
 #include "minesweeper.h"
 #include <QGridLayout>
 
-MineSweeper::MineSweeper(QWidget *parent, char difficulty)
+MineSweeper::MineSweeper(QWidget *parent, int difficulty)
     : QWidget{parent}
 {
     size_ = BOARD_SIZES.at(difficulty);
 
     QGridLayout* lout = new QGridLayout(this);
-    lout->setContentsMargins(0, 0, 0, 0);
+    lout->setSpacing(0);
     setFixedSize(QSize(size_.first*BTN_SIZE, size_.second*BTN_SIZE));
-    lost_screen_ = new QLabel("You Lost", this);
-    lost_screen_->setStyleSheet("color: red;"
-                                "font-size: 50px");
-    lost_screen_->setAlignment(Qt::AlignCenter);
-    lost_screen_->setFixedSize(this->size());
-    lost_screen_->hide();
+    end_screen_ = new QLabel( this);
+    end_screen_->setAlignment(Qt::AlignCenter);
+    end_screen_->setFixedSize(this->size());
+    end_screen_->hide();
 
     logic_ = new MineSweeperLogic(this, size_.first, size_.second, BOARD_BOMBS.at(difficulty));
     connect(logic_, &MineSweeperLogic::handlesignal, this, &MineSweeper::handlesquare);
+    connect(logic_, &MineSweeperLogic::victory, this, &MineSweeper::set_ending);
 
     for (int i = 0; i < size_.first; ++i) {
         squares_.push_back({});
@@ -30,7 +29,7 @@ MineSweeper::MineSweeper(QWidget *parent, char difficulty)
             connect(button, &QPushButton::clicked, this, &MineSweeper::opensquare);
         }
     }
-    lost_screen_->raise();
+    end_screen_->raise();
 }
 
 void MineSweeper::opensquare()
@@ -47,8 +46,7 @@ void MineSweeper::opensquare()
 void MineSweeper::handlesquare(int x, int y, int num)
 {
     if (num == -1) {
-        squares_[x][y]->setStyleSheet("background-color: red;");
-        lost_screen_->show();
+        squares_[x][y]->setStyleSheet("background-color: indianred;");
     } else {
         squares_[x][y]->setDisabled(true);
         QString style = "background-color: lightgreen; font-weight: bold;" + NUM_COLORS.at(num);
@@ -57,4 +55,18 @@ void MineSweeper::handlesquare(int x, int y, int num)
         }
         squares_[x][y]->setStyleSheet(style);
     }
+}
+
+void MineSweeper::set_ending(bool ok)
+{
+    QString stylesheet = "font-size: 50px;";
+    if (ok) {
+        end_screen_->setStyleSheet(stylesheet + "color: green;");
+        end_screen_->setText("You won!");
+    } else {
+        end_screen_->setStyleSheet(stylesheet + "color: firebrick;");
+        end_screen_->setText("You lost.");
+    }
+    emit stop_time();
+    end_screen_->show();
 }

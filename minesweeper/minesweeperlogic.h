@@ -14,10 +14,13 @@ public:
 
 signals:
     void handlesignal(int x, int y, int num);
+    void victory(bool ok);
 
 private:
+    std::vector<int> mines_;
     int size_x_;
     int size_y_;
+    int all_openable_;
     // Ei pommeja naapurissa = 0
     // Normi 1-8
     // Pommi = -1
@@ -26,6 +29,7 @@ private:
 
     void add_to_neighbour(int x, int y);
     void clear_all_empty(int x, int y);
+    void reveal();
 };
 
 #endif // MINESWEEPERLOGIC_H

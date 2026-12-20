@@ -3,6 +3,8 @@
 
 #include <QMainWindow>
 #include <QStackedLayout>
+#include <QLabel>
+#include <QTimer>
 #include "minesweeper.h"
 #include "mainmenu.h"
 
@@ -16,10 +18,16 @@ public:
 
 private slots:
     void startgame(bool newgame);
-    void newgame(char difficulty);
+    void newgame(int difficulty);
     void gohome();
+    void update_time();
+    void stop_timer();
 
 private:
+    QTimer* timer_;
+    QLabel* time_label_;
+    int min_;
+    int sec_;
     QStackedLayout* layout_;
     MineSweeper* ongoing_;
     MainMenu* menu_;

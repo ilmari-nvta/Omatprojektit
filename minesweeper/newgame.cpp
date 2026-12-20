@@ -9,13 +9,13 @@ NewGame::NewGame(QWidget *parent)
 
     QPushButton* easybutton = new QPushButton("Easy", this);
     lout->addWidget(easybutton, 0, 0);
-    connect(easybutton, &QPushButton::clicked, this, [this](){emit game('e');});
+    connect(easybutton, &QPushButton::clicked, this, [this](){emit game(0);});
 
     QPushButton* normalbutton = new QPushButton("Normal", this);
     lout->addWidget(normalbutton, 1, 0);
-    connect(normalbutton, &QPushButton::clicked, this, [this](){emit game('n');});
+    connect(normalbutton, &QPushButton::clicked, this, [this](){emit game(1);});
 
     QPushButton* hardbutton = new QPushButton("Hard", this);
     lout->addWidget(hardbutton, 2, 0);
-    connect(hardbutton, &QPushButton::clicked, this, [this](){emit game('h');});
+    connect(hardbutton, &QPushButton::clicked, this, [this](){emit game(2);});
 }
