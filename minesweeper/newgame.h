@@ -1,3 +1,5 @@
+// Kirjoittaja: Ilmari Niiniviita
+// Uuden pelin aloitus, vaikeustason valinta
 #ifndef NEWGAME_H
 #define NEWGAME_H
 
@@ -11,8 +13,11 @@ public:
     virtual ~NewGame() = default;
 
 signals:
+    /**
+     * @brief Signaali uuden pelin rakentamiselle.
+     * @param difficulty 0 = helppo, 1 = normaali, 2 = vaikea
+     */
     void game(int difficulty);
-    void start();
 };
 
 #endif // NEWGAME_H

@@ -24,9 +24,9 @@ MainMenu::MainMenu(QWidget *parent)
     lout->addWidget(continue_, 2, 0);
 }
 
-void MainMenu::enablecontinue(bool done)
+void MainMenu::enablecontinue(bool on)
 {
-    continue_->setEnabled(done);
+    continue_->setEnabled(on);
 }
 
 
