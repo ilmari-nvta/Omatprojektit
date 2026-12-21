@@ -1,2 +1,2 @@
 Hei!
-Olen toisen vuoden tietojenkäsittelytieteiden opiskelija ja luon tänne repoon omia satunnaisia projektejani. 
+Olen toisen vuoden tietojenkäsittelytieteiden opiskelija ja luon tänne repoon satunnaisia projekteja opiskelun ohella.
