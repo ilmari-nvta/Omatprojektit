@@ -31,6 +31,7 @@ class MineSweeper : public QWidget
 public:
     explicit MineSweeper(QWidget *parent, int difficulty);
     virtual ~MineSweeper() = default;
+    void set_flag_mode(bool done);
 
 public slots:
     void opensquare();
@@ -41,6 +42,8 @@ signals:
     void stop_time();
 
 private:
+    bool flag_mode_;
+    QPixmap flag_pixmap_;
     QLabel* end_screen_;
     std::pair<int,int> size_;
     MineSweeperLogic* logic_;

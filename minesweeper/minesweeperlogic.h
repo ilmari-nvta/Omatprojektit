@@ -14,7 +14,7 @@ public:
 
 signals:
     void handlesignal(int x, int y, int num);
-    void victory(bool ok);
+    void game_end(bool ok);
 
 private:
     std::vector<int> mines_;

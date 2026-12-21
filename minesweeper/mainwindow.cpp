@@ -7,23 +7,26 @@ MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent), min_(0), sec_(0), ongoing_(nullptr)
 {
     QWidget* central = new QWidget(this);
-    QGridLayout* mainlayout = new QGridLayout(central);
+    mainlayout_ = new QGridLayout(central);
 
     timer_ = new QTimer(this);
     connect(timer_, &QTimer::timeout, this, &MainWindow::update_time);
     time_label_ = new QLabel(this);
     time_label_->setAlignment(Qt::AlignCenter);
     time_label_->setStyleSheet("font-size: 30px;");
-    mainlayout->addWidget(time_label_, 0, 0);
+    mainlayout_->addWidget(time_label_, 0, 0);
     time_label_->hide();
     QPushButton* homebtn = new QPushButton("Home", this);
     homebtn->setFixedWidth(50);
     connect(homebtn, &QPushButton::clicked, this, &MainWindow::gohome);
     QWidget* gamewindow = new QWidget(this);
     layout_ = new QStackedLayout(gamewindow);
+    flag_checkbox_ = new QCheckBox("Flag mode", this);
+    flag_checkbox_->hide();
 
-    mainlayout->addWidget(gamewindow, 1, 0);
-    mainlayout->addWidget(homebtn, 0, 1);
+    mainlayout_->addWidget(flag_checkbox_, 1, 1);
+    mainlayout_->addWidget(gamewindow, 1, 0);
+    mainlayout_->addWidget(homebtn, 0, 1);
 
     menu_ = new MainMenu(this);
     connect(menu_, &MainMenu::play, this, &MainWindow::startgame);
@@ -43,6 +46,7 @@ void MainWindow::startgame(bool newgame)
         layout_->setCurrentIndex(2);
         timer_->start(1000);
         time_label_->show();
+        flag_checkbox_->show();
     }
 }
 
@@ -53,20 +57,25 @@ void MainWindow::newgame(int difficulty)
         delete ongoing_;
     }
     ongoing_ = new MineSweeper(this, difficulty);
-    connect(ongoing_, &MineSweeper::stop_time, this, &MainWindow::stop_timer);
+    flag_checkbox_->setChecked(false);
+    connect(flag_checkbox_, &QCheckBox::toggled,
+            this, [this](bool checked){ongoing_->set_flag_mode(checked);});
+    connect(ongoing_, &MineSweeper::stop_time, this, &MainWindow::stop_game);
     layout_->addWidget(ongoing_);
     layout_->setCurrentIndex(2);
 
-    menu_->enablecontinue();
+    menu_->enablecontinue(true);
     min_ = 0;
     sec_ = 0;
     timer_->start(1000);
     time_label_->setText("00 : 00");
     time_label_->show();
+    flag_checkbox_->show();
 }
 
 void MainWindow::gohome()
 {
+    flag_checkbox_->hide();
     timer_->stop();
     time_label_->hide();
     layout_->setCurrentIndex(0);
@@ -74,7 +83,7 @@ void MainWindow::gohome()
 
 void MainWindow::update_time()
 {
-    if (sec_/60 == 1) {
+    if (sec_ == 60) {
         min_ += 1;
         sec_ = 0;
     } else {
@@ -85,9 +94,10 @@ void MainWindow::update_time()
     time_label_->setText(time);
 }
 
-void MainWindow::stop_timer()
+void MainWindow::stop_game()
 {
     timer_->stop();
+    menu_->enablecontinue(false);
 }
 
 

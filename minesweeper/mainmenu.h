@@ -10,7 +10,7 @@ class MainMenu : public QWidget
 public:
     explicit MainMenu(QWidget *parent = nullptr);
     virtual ~MainMenu() = default;
-    void enablecontinue();
+    void enablecontinue(bool done);
 
 signals:
     void play(bool newgame);

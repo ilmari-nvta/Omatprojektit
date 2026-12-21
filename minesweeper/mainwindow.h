@@ -5,6 +5,7 @@
 #include <QStackedLayout>
 #include <QLabel>
 #include <QTimer>
+#include <QCheckBox>
 #include "minesweeper.h"
 #include "mainmenu.h"
 
@@ -21,13 +22,15 @@ private slots:
     void newgame(int difficulty);
     void gohome();
     void update_time();
-    void stop_timer();
+    void stop_game();
 
 private:
+    QCheckBox* flag_checkbox_;
     QTimer* timer_;
     QLabel* time_label_;
     int min_;
     int sec_;
+    QGridLayout* mainlayout_;
     QStackedLayout* layout_;
     MineSweeper* ongoing_;
     MainMenu* menu_;

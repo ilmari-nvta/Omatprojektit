@@ -40,10 +40,10 @@ void MineSweeperLogic::make_move(int x, int y)
     squares_[x][y].second = true;
     all_openable_ -= 1;
     if (squares_[x][y].first == -1) {
-        emit victory(false);
+        emit game_end(false);
         reveal();
     } else if (all_openable_ == 0) {
-        emit victory(true);
+        emit game_end(true);
         reveal();
     }
     if (squares_[x][y].first == 0) {
